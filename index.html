@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小滴的旅程｜桃園水資源 3D 導覽</title>
+<meta name="description" content="跟著一滴水，從大漢溪源頭走到桃園海岸。十三個可操作的 3D 場景，包含石門水庫、桃園大圳、埤塘、淨水場與再生水，附中文語音導覽。">
+<meta name="theme-color" content="#0e4a53">
+<meta property="og:title" content="小滴的旅程｜桃園水資源 3D 導覽">
+<meta property="og:description" content="跟著一滴水，從高山走到大海，再回到雲裡。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/og.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小滴的旅程">
+<link rel="preload" href="fonts/huninn-tw.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="overview">
+<canvas id="c" tabindex="0" aria-label="桃園水資源 3D 場景。拖曳旋轉，滾輪或雙指縮放。"></canvas>
+<div id="labels" aria-hidden="false"></div>
+<div id="fade"></div>
+
+<header id="brand">
+  <h1>小滴的旅程</h1>
+  <p>跟著一滴水，走過桃園的山、圳、埤塘與海</p>
+</header>
+
+<nav id="tools" aria-label="檢視工具">
+  <button data-act="home" title="回到全景"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9M10 19v-5h4v5"/></svg><span>全景</span></button>
+  <button data-act="in" title="拉近"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>拉近</span></button>
+  <button data-act="out" title="拉遠"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span>拉遠</span></button>
+  <button data-act="drift" title="跟著小滴漂流" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.3 5 9a5 5 0 0 1-10 0c0-2.7 2-5 5-9ZM3 20c2 0 2-1.2 4.5-1.2S10 20 12 20s2-1.2 4.5-1.2S19 20 21 20"/></svg><span>漂流</span></button>
+  <button data-act="time" title="切換白天、黃昏、夜晚"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><span>時刻</span></button>
+  <button data-act="map" title="真實地圖"><svg viewBox="0 0 24 24"><path d="m3.5 6.5 5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13"/></svg><span>地圖</span></button>
+  <button data-act="music" title="環境音樂" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>音樂</span></button>
+  <button data-act="pass" title="行動護照"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>護照</span></button>
+  <button data-act="help" title="操作說明與設定"><svg viewBox="0 0 24 24"><path d="M9.2 9a2.9 2.9 0 1 1 4.3 2.5c-1 .6-1.5 1.2-1.5 2.3M12 17.2v.2"/><circle cx="12" cy="12" r="9"/></svg><span>說明</span></button>
+</nav>
+
+<aside id="panel" aria-label="本站內容" hidden>
+  <div class="phead">
+    <button id="pfold" aria-label="收合面板" aria-expanded="true"></button>
+    <p id="pmeta"></p>
+    <h2 id="pname"></h2>
+    <p id="psub"></p>
+    <button id="pclose" aria-label="關閉面板，回到全景">×</button>
+  </div>
+  <div class="tabs" role="tablist"></div>
+  <div id="pbody" tabindex="0"></div>
+</aside>
+
+<div id="cap" aria-live="polite" hidden><img src="icons/drop.svg" alt=""><p></p></div>
+
+<footer id="dock">
+  <div id="play">
+    <button id="bplay" aria-label="開始自動導覽"><svg viewBox="0 0 24 24"><path class="ip" d="M8 5.5v13l10.5-6.5z"/><path class="is" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg></button>
+    <div><strong id="ptitle">自動導覽</strong><span id="pstat">共十三站</span></div>
+    <button id="bprev" aria-label="上一站">‹</button><button id="bnext" aria-label="下一站">›</button>
+    <button id="bvoice" aria-pressed="true" aria-label="語音旁白"><svg viewBox="0 0 24 24"><path d="M4 10v4h3.5L12 18V6L7.5 10zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+  </div>
+  <div id="prof"><div id="track"></div></div>
+</footer>
+
+<div id="intro">
+  <div class="icard">
+    <h2>嗨，我是小滴</h2>
+    <p>我是一滴水，從三千五百公尺的山頂出發，流進石門水庫、大圳、埤塘、你家的水龍頭，最後回到大海。完整聽完約半小時，要一起走嗎？</p>
+    <div class="ibtn"><button id="istart" class="pri" disabled>開始語音導覽</button><button id="ifree" disabled>自己逛逛</button></div>
+    <p id="iload" role="status">正在準備場景</p>
+  </div>
+</div>
+
+<dialog id="dlg"><button class="x" aria-label="關閉">×</button><div id="dbody"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>這個網站需要 JavaScript 與 WebGL 才能顯示 3D 場景。</noscript>
+<script src="lib/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/pwa.js"></script>
+</body>
+</html>

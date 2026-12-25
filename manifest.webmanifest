@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "小滴的旅程｜桃園水資源 3D 導覽",
+  "short_name": "小滴的旅程",
+  "description": "跟著一滴水，從大漢溪源頭走到桃園海岸的 3D 語音導覽。",
+  "lang": "zh-Hant-TW",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dbe4e5",
+  "theme_color": "#0e4a53",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "石門水庫", "url": "./index.html#lake", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "桃園埤塘", "url": "./index.html#pond", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
